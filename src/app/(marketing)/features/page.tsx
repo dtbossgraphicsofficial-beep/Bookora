@@ -115,7 +115,7 @@ const notIncluded = [
 export default function FeaturesPage() {
   return (
     <>
-      <section className="border-b border-line bg-gradient-to-b from-brand-soft/60 to-canvas">
+      <section className="page-hero border-b border-line">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="max-w-3xl space-y-5">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
@@ -148,7 +148,7 @@ export default function FeaturesPage() {
         {featureGroups.map((feature, index) => (
           <div
             key={feature.title}
-            className="grid gap-6 rounded-2xl border border-line bg-surface p-6 sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:gap-10"
+            className="grid gap-6 rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8 lg:grid-cols-[1.1fr_1fr] lg:gap-10"
           >
             <div className="space-y-4">
               <div className="flex items-center gap-3">

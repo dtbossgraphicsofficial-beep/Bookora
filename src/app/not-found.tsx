@@ -8,7 +8,7 @@ export default function NotFound() {
     <div className="flex min-h-svh flex-col items-center justify-center gap-6 px-5 py-16 text-center">
       <Logo />
       <div className="space-y-2">
-        <p className="font-display text-6xl font-semibold tracking-tight text-line-strong">
+        <p className="font-display text-6xl font-semibold tracking-tight text-ink-soft/60">
           404
         </p>
         <h1 className="font-display text-2xl font-semibold tracking-tight">

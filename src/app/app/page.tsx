@@ -95,6 +95,7 @@ export default async function DashboardPage() {
           value={data.upcomingCount}
           hint="Confirmed and still ahead"
           icon={CalendarDays}
+          className="animate-fade-up anim-delay-1"
         />
         <StatCard
           label="Today"
@@ -102,6 +103,7 @@ export default async function DashboardPage() {
           hint="Confirmed appointments today"
           icon={Clock3}
           tone="neutral"
+          className="animate-fade-up anim-delay-2"
         />
         <StatCard
           label="Completed visits"
@@ -109,6 +111,7 @@ export default async function DashboardPage() {
           hint="All time"
           icon={CheckCircle2}
           tone="success"
+          className="animate-fade-up anim-delay-3"
         />
       </div>
 
@@ -263,23 +266,29 @@ export default async function DashboardPage() {
           <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
             <Link
               href="/app/services/new"
-              className="flex items-center justify-between rounded-2xl border border-line bg-surface px-4 py-3 text-sm transition-colors hover:border-brand/40"
+              className="group flex items-center justify-between rounded-2xl border border-line bg-surface px-4 py-3 text-sm shadow-card transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-lift"
             >
               <span className="inline-flex items-center gap-2 font-medium">
                 <Plus className="size-4 text-brand" aria-hidden />
                 Add a service
               </span>
-              <ChevronRight className="size-4 text-ink-soft" aria-hidden />
+              <ChevronRight
+                className="size-4 text-ink-soft transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden
+              />
             </Link>
             <Link
               href="/app/availability"
-              className="flex items-center justify-between rounded-2xl border border-line bg-surface px-4 py-3 text-sm transition-colors hover:border-brand/40"
+              className="group flex items-center justify-between rounded-2xl border border-line bg-surface px-4 py-3 text-sm shadow-card transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-brand/25 hover:shadow-lift"
             >
               <span className="inline-flex items-center gap-2 font-medium">
                 <Clock3 className="size-4 text-brand" aria-hidden />
                 Adjust hours
               </span>
-              <ChevronRight className="size-4 text-ink-soft" aria-hidden />
+              <ChevronRight
+                className="size-4 text-ink-soft transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden
+              />
             </Link>
           </div>
         </div>

@@ -77,7 +77,7 @@ const faqs = [
 export default function FaqPage() {
   return (
     <>
-      <section className="border-b border-line bg-gradient-to-b from-brand-soft/60 to-canvas">
+      <section className="page-hero border-b border-line">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="max-w-3xl space-y-5">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
@@ -97,7 +97,7 @@ export default function FaqPage() {
       <section className="mx-auto w-full max-w-4xl px-5 py-16 sm:px-8 sm:py-20">
         <FaqList items={faqs} />
 
-        <div className="mt-10 rounded-2xl border border-line bg-surface p-6 text-center">
+        <div className="mt-10 rounded-2xl border border-line bg-surface p-6 text-center shadow-card">
           <SectionHeading
             title="Still unsure?"
             description="Tell us how you currently manage appointments and we will tell you honestly whether Bookora fits."

@@ -63,21 +63,30 @@ export default async function PublicBookingPage({
   const { business, services, bookingDates } = page;
 
   return (
-    <div className="min-h-svh bg-gradient-to-b from-brand-soft/50 to-canvas">
-      <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-5 py-5">
+    <div className="relative min-h-svh overflow-x-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(65%_50%_at_50%_0%,#e9f3f0_0%,transparent_70%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-50 [background-image:linear-gradient(to_right,#e1e6e3_1px,transparent_1px),linear-gradient(to_bottom,#e1e6e3_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_60%_40%_at_50%_0%,black,transparent)]"
+      />
+
+      <header className="mx-auto flex w-full max-w-3xl items-center justify-between px-5 py-6">
         <Logo />
         <Link
           href="/"
-          className="text-xs font-medium text-ink-soft hover:text-ink"
+          className="text-xs font-medium text-ink-soft transition-colors hover:text-ink"
         >
           Powered by Bookora
         </Link>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl space-y-6 px-5 pb-16">
-        <section className="rounded-3xl border border-line bg-surface p-6 shadow-[0_20px_50px_-40px_rgba(20,33,29,0.4)] sm:p-8">
+      <main className="mx-auto w-full max-w-3xl space-y-5 px-5 pb-16">
+        <section className="animate-fade-up rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-            <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand font-display text-xl font-semibold text-white">
+            <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-xl font-semibold text-white shadow-sm">
               {initials(business.name)}
             </div>
             <div className="space-y-2">
@@ -85,7 +94,7 @@ export default async function PublicBookingPage({
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand">
                   {business.category || "Appointments"}
                 </p>
-                <h1 className="font-display text-3xl font-semibold leading-tight tracking-tight">
+                <h1 className="text-3xl font-semibold leading-tight tracking-[-0.03em]">
                   {business.name}
                 </h1>
               </div>
@@ -106,7 +115,7 @@ export default async function PublicBookingPage({
                 {business.phone ? (
                   <a
                     href={`tel:${business.phone}`}
-                    className="inline-flex items-center gap-1.5 hover:text-ink"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
                   >
                     <Phone className="size-3.5" aria-hidden />
                     {business.phone}
@@ -115,7 +124,7 @@ export default async function PublicBookingPage({
                 {business.email ? (
                   <a
                     href={`mailto:${business.email}`}
-                    className="inline-flex items-center gap-1.5 hover:text-ink"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
                   >
                     <Mail className="size-3.5" aria-hidden />
                     {business.email}
@@ -126,8 +135,8 @@ export default async function PublicBookingPage({
           </div>
         </section>
 
-        <section className="rounded-3xl border border-line bg-surface p-6 shadow-[0_20px_50px_-40px_rgba(20,33,29,0.4)] sm:p-8">
-          <div className="mb-5 flex items-center gap-2 border-b border-line pb-4 text-sm text-ink-soft">
+        <section className="animate-fade-up rounded-2xl border border-line bg-surface p-6 shadow-card anim-delay-1 sm:p-8">
+          <div className="mb-6 flex flex-wrap items-center gap-2 border-b border-line pb-4 text-sm text-ink-soft">
             <CalendarCheck className="size-4 text-brand" aria-hidden />
             Book an appointment
             <span className="ml-auto inline-flex items-center gap-1.5 text-xs">

@@ -49,9 +49,10 @@ export function AppNav({
               className={cn(
                 "flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium transition-colors",
                 active
-                  ? "bg-brand-soft text-brand-dark"
+                  ? "bg-brand text-white shadow-sm"
                   : "text-ink-soft hover:bg-canvas hover:text-ink",
               )}
+              aria-current={active ? "page" : undefined}
             >
               <item.icon className="size-3.5" aria-hidden />
               {item.label}
@@ -71,14 +72,17 @@ export function AppNav({
             key={item.href}
             href={item.href}
             className={cn(
-              "flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition-colors",
+              "relative flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition-[background-color,color,transform] duration-200",
               active
-                ? "bg-brand-soft font-medium text-brand-dark"
-                : "text-ink-soft hover:bg-canvas hover:text-ink",
+                ? "bg-brand-soft font-medium text-brand-dark before:absolute before:-left-3 before:top-1/2 before:h-5 before:w-0.5 before:-translate-y-1/2 before:rounded-full before:bg-brand"
+                : "text-ink-soft hover:translate-x-0.5 hover:bg-canvas hover:text-ink",
             )}
             aria-current={active ? "page" : undefined}
           >
-            <item.icon className="size-4" aria-hidden />
+            <item.icon
+              className={cn("size-4", active ? "text-brand" : "text-ink-soft")}
+              aria-hidden
+            />
             {item.label}
           </Link>
         );

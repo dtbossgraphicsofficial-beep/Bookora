@@ -7,7 +7,7 @@ const toneStyles = {
   brand: "bg-brand-soft text-brand-dark",
   success: "bg-success-soft text-success",
   danger: "bg-danger-soft text-danger",
-  neutral: "bg-canvas text-ink-soft border border-line",
+  neutral: "border border-line bg-canvas text-ink-soft",
   warning: "bg-accent-soft text-[#8a5a0b]",
 } as const;
 

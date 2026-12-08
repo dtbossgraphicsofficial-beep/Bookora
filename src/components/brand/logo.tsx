@@ -14,7 +14,7 @@ export function Logo({
     <Link
       href="/"
       className={cn(
-        "inline-flex items-center gap-2.5 font-display text-xl font-semibold tracking-tight",
+        "group inline-flex items-center gap-2.5 font-editorial text-[1.35rem] font-semibold tracking-tight",
         tone === "light" ? "text-ink" : "text-white",
         className,
       )}
@@ -22,8 +22,10 @@ export function Logo({
     >
       <span
         className={cn(
-          "flex size-9 items-center justify-center rounded-xl",
-          tone === "light" ? "bg-brand text-white" : "bg-white/15 text-white",
+          "flex size-9 items-center justify-center rounded-xl shadow-[0_1px_2px_rgba(15,31,27,0.12)] transition-transform duration-300 ease-out group-hover:-rotate-3 group-hover:scale-105",
+          tone === "light"
+            ? "bg-brand text-white"
+            : "bg-white/15 text-white ring-1 ring-white/20",
         )}
       >
         <CalendarCheck className="size-5" aria-hidden />

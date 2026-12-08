@@ -65,7 +65,7 @@ const customerSteps = [
 export default function HowItWorksPage() {
   return (
     <>
-      <section className="border-b border-line bg-gradient-to-b from-brand-soft/60 to-canvas">
+      <section className="page-hero border-b border-line">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="max-w-3xl space-y-5">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
@@ -104,7 +104,7 @@ export default function HowItWorksPage() {
           {ownerSteps.map((step, index) => (
             <div
               key={step.title}
-              className="flex gap-4 rounded-2xl border border-line bg-surface p-5 sm:p-6"
+              className="flex gap-4 rounded-2xl border border-line bg-surface p-5 shadow-card transition-shadow duration-300 hover:shadow-lift sm:p-6"
             >
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft font-display text-sm font-semibold text-brand-dark">
                 {index + 1}
@@ -119,7 +119,7 @@ export default function HowItWorksPage() {
           ))}
         </div>
 
-        <div className="mt-8 rounded-2xl border border-line bg-surface p-6 sm:p-8">
+        <div className="mt-8 rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
           <h3 className="font-display text-xl font-semibold">
             Before you publish
           </h3>
@@ -154,9 +154,9 @@ export default function HowItWorksPage() {
             {customerSteps.map((step, index) => (
               <div
                 key={step.title}
-                className="rounded-2xl border border-line bg-surface p-5"
+                className="rounded-2xl border border-line bg-surface p-5 shadow-card transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lift"
               >
-                <span className="font-display text-2xl font-semibold text-line-strong">
+                <span className="font-display text-2xl font-semibold text-ink-soft/80">
                   0{index + 1}
                 </span>
                 <h3 className="mt-3 text-sm font-semibold">{step.title}</h3>

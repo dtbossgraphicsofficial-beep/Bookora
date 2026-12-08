@@ -170,7 +170,7 @@ export function BookingWidget({
 
   if (services.length === 0) {
     return (
-      <div className="rounded-2xl border border-line bg-surface p-6 text-sm text-ink-soft">
+      <div className="rounded-xl border border-line bg-canvas p-6 text-sm text-ink-soft">
         This business has not added any bookable services yet. Please check back
         soon.
       </div>
@@ -178,8 +178,8 @@ export function BookingWidget({
   }
 
   return (
-    <div className="space-y-5">
-      <section className="space-y-3">
+    <div className="space-y-7">
+      <section className="animate-fade-up space-y-3">
         <StepHeading step={1} title="Choose a service" />
         <div className="space-y-2">
           {services.map((service) => {
@@ -191,10 +191,10 @@ export function BookingWidget({
                 onClick={() => setServiceId(service.id)}
                 aria-pressed={active}
                 className={cn(
-                  "flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-colors",
+                  "group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition-[border-color,background-color,box-shadow,transform] duration-200",
                   active
-                    ? "border-brand bg-brand-soft/60"
-                    : "border-line bg-surface hover:border-brand/40",
+                    ? "border-brand/50 bg-brand-soft/60 ring-1 ring-brand/20"
+                    : "border-line bg-surface hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-card",
                 )}
               >
                 <span className="min-w-0 space-y-1">
@@ -213,10 +213,10 @@ export function BookingWidget({
                 </span>
                 <span
                   className={cn(
-                    "flex size-5 shrink-0 items-center justify-center rounded-full border",
+                    "flex size-5 shrink-0 items-center justify-center rounded-full border transition-colors",
                     active
                       ? "border-brand bg-brand text-white"
-                      : "border-line-strong",
+                      : "border-line-strong bg-surface",
                   )}
                   aria-hidden
                 >
@@ -228,10 +228,10 @@ export function BookingWidget({
         </div>
       </section>
 
-      <section className="space-y-3">
+      <section className="animate-fade-up space-y-3 anim-delay-1">
         <StepHeading step={2} title="Pick a day" />
         {bookingDates.length === 0 ? (
-          <p className="rounded-xl bg-canvas px-4 py-3 text-sm text-ink-soft">
+          <p className="rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink-soft">
             No bookable days in the next 30 days. Please contact the business
             directly.
           </p>
@@ -246,10 +246,10 @@ export function BookingWidget({
                   onClick={() => setDateISO(date.iso)}
                   aria-pressed={active}
                   className={cn(
-                    "flex w-14 shrink-0 flex-col items-center rounded-xl border px-1 py-2 transition-colors",
+                    "flex w-14 shrink-0 flex-col items-center rounded-xl border px-1 py-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200",
                     active
-                      ? "border-brand bg-brand text-white"
-                      : "border-line bg-surface hover:border-brand/40",
+                      ? "border-brand bg-brand text-white shadow-sm"
+                      : "border-line bg-surface hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-card",
                   )}
                 >
                   <span className="text-[10px] uppercase tracking-wide opacity-80">
@@ -266,25 +266,36 @@ export function BookingWidget({
         )}
       </section>
 
-      <section className="space-y-3">
-        <StepHeading step={3} title="Choose a time" />
+      <section className="animate-fade-up space-y-3 anim-delay-2">
+        <StepHeading
+          step={3}
+          title="Choose a time"
+          aside={
+            !slotsLoading && !slotsError && slots.length > 0
+              ? `${slots.length} available`
+              : undefined
+          }
+        />
         {slotsLoading ? (
-          <div className="flex items-center gap-2 rounded-xl bg-canvas px-4 py-4 text-sm text-ink-soft">
+          <div className="flex items-center gap-2 rounded-xl border border-line bg-canvas px-4 py-4 text-sm text-ink-soft">
             <Loader2 className="size-4 animate-spin" aria-hidden />
             Loading available times…
           </div>
         ) : slotsError ? (
           <Alert tone="error">{slotsError}</Alert>
         ) : dayClosed ? (
-          <p className="rounded-xl bg-canvas px-4 py-3 text-sm text-ink-soft">
+          <p className="rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink-soft">
             Closed on this day. Choose another day.
           </p>
         ) : slots.length === 0 ? (
-          <p className="rounded-xl bg-canvas px-4 py-3 text-sm text-ink-soft">
+          <p className="rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink-soft">
             No times available on this day. Try another day or service.
           </p>
         ) : (
-          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+          <div
+            key={requestKey}
+            className="grid animate-fade-in grid-cols-3 gap-2 sm:grid-cols-4"
+          >
             {slots.map((slot) => {
               const active = activeSlot?.start === slot.start;
               return (
@@ -294,10 +305,10 @@ export function BookingWidget({
                   onClick={() => setSelectedSlot(slot)}
                   aria-pressed={active}
                   className={cn(
-                    "rounded-lg border px-2 py-2 text-xs font-medium transition-colors",
+                    "rounded-lg border px-2 py-2.5 text-xs font-medium transition-[border-color,background-color,box-shadow,transform] duration-200",
                     active
-                      ? "border-brand bg-brand text-white"
-                      : "border-line bg-surface text-ink hover:border-brand/40",
+                      ? "border-brand bg-brand text-white shadow-sm"
+                      : "border-line bg-surface text-ink hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-card",
                   )}
                 >
                   {slot.label}
@@ -308,11 +319,11 @@ export function BookingWidget({
         )}
       </section>
 
-      <section className="space-y-3">
+      <section className="animate-fade-up space-y-3 anim-delay-3">
         <StepHeading step={4} title="Your details" />
 
         {activeSlot && selectedDate && selectedService ? (
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl bg-brand-soft/60 px-4 py-3 text-xs text-brand-dark">
+          <div className="animate-fade-in flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-brand/15 bg-brand-soft/50 px-4 py-3 text-xs text-brand-dark">
             <span className="inline-flex items-center gap-1.5">
               <CalendarDays className="size-3.5" aria-hidden />
               {selectedDate.weekday} {selectedDate.day} {selectedDate.month}
@@ -408,13 +419,24 @@ export function BookingWidget({
   );
 }
 
-function StepHeading({ step, title }: { step: number; title: string }) {
+function StepHeading({
+  step,
+  title,
+  aside,
+}: {
+  step: number;
+  title: string;
+  aside?: string;
+}) {
   return (
-    <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
-      <span className="flex size-6 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand-dark">
+    <h2 className="flex items-center gap-2.5 text-sm font-semibold text-ink">
+      <span className="flex size-6 items-center justify-center rounded-full bg-brand-soft text-[11px] font-semibold text-brand-dark ring-1 ring-brand/10">
         {step}
       </span>
       {title}
+      {aside ? (
+        <span className="ml-auto text-xs font-normal text-ink-soft">{aside}</span>
+      ) : null}
     </h2>
   );
 }

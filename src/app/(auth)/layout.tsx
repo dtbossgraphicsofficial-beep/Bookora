@@ -32,12 +32,15 @@ export default function AuthLayout({
         <Logo tone="dark" className="relative" />
 
         <div className="relative max-w-sm space-y-7">
-          <p className="font-display text-3xl leading-tight">
+          <p className="font-editorial text-3xl leading-snug">
             Less back-and-forth. More appointments that just happen.
           </p>
           <ul className="space-y-3 text-sm text-white/80">
-            {highlights.map((item) => (
-              <li key={item} className="flex items-start gap-2.5">
+            {highlights.map((item, index) => (
+              <li
+                key={item}
+                className={`flex animate-fade-up items-start gap-2.5 anim-delay-${index + 1}`}
+              >
                 <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden />
                 {item}
               </li>

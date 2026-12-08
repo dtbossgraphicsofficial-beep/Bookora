@@ -21,7 +21,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-canvas/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-canvas/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <Logo />
 
@@ -31,8 +31,10 @@ export function SiteHeader() {
               key={link.href}
               href={link.href}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-ink",
-                pathname === link.href ? "text-ink" : "text-ink-soft",
+                "relative text-sm font-medium transition-colors after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-ink after:transition-transform after:duration-300 hover:text-ink hover:after:scale-x-100",
+                pathname === link.href
+                  ? "text-ink after:scale-x-100"
+                  : "text-ink-soft",
               )}
             >
               {link.label}
@@ -51,7 +53,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex size-10 items-center justify-center rounded-xl border border-line-strong bg-surface text-ink md:hidden"
+          className="inline-flex size-10 items-center justify-center rounded-xl border border-line-strong bg-surface text-ink transition-colors hover:bg-canvas md:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
           aria-controls="mobile-menu"
@@ -64,7 +66,7 @@ export function SiteHeader() {
       {open ? (
         <div
           id="mobile-menu"
-          className="border-t border-line bg-canvas px-5 pb-6 pt-3 md:hidden"
+          className="animate-fade-in border-t border-line bg-canvas px-5 pb-6 pt-3 md:hidden"
         >
           <nav className="flex flex-col" aria-label="Mobile">
             {links.map((link) => (
@@ -72,7 +74,7 @@ export function SiteHeader() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-2 py-3 text-sm font-medium text-ink-soft hover:bg-brand-soft hover:text-ink"
+                className="rounded-lg px-2 py-3 text-sm font-medium text-ink-soft transition-colors hover:bg-brand-soft hover:text-ink"
               >
                 {link.label}
               </Link>

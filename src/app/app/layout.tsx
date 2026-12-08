@@ -44,7 +44,7 @@ export default async function AppLayout({
             href="/app/settings"
             className="flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-canvas"
           >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand-dark">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand-dark ring-1 ring-brand/10">
               {initials(displayName)}
             </span>
             <div className="min-w-0">
@@ -71,29 +71,37 @@ export default async function AppLayout({
             <Logo />
             <Link
               href="/app/settings"
-              className="flex size-9 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand-dark"
-              aria-label="Account settings"
+              className="flex size-9 items-center justify-center rounded-full bg-brand-soft text-xs font-semibold text-brand-dark ring-1 ring-brand/10"
             >
               {initials(displayName)}
+              <span className="sr-only">Account settings</span>
             </Link>
           </div>
-          <div className="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
+          <div className="sticky top-0 z-30 border-b border-line bg-surface/90 backdrop-blur-xl">
             <AppNav variant="horizontal" />
           </div>
         </div>
 
-        <div className="hidden items-center justify-between gap-4 border-b border-line bg-canvas/80 px-8 py-3 backdrop-blur lg:flex">
+        <div className="hidden items-center justify-between gap-4 border-b border-line bg-canvas/80 px-8 py-3 backdrop-blur-xl lg:flex">
           <p className="text-sm font-medium text-ink-soft">{businessLabel}</p>
           <div className="flex items-center gap-3">
             {business?.is_published ? (
-              <span className="text-xs font-medium text-success">Page published</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-success">
+                <span className="size-1.5 rounded-full bg-success" aria-hidden />
+                Page published
+              </span>
             ) : (
-              <span className="text-xs font-medium text-ink-soft">Page not published</span>
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-soft">
+                <span className="size-1.5 rounded-full bg-line-strong" aria-hidden />
+                Page not published
+              </span>
             )}
           </div>
         </div>
 
-        <main className="flex-1 px-4 py-6 sm:px-8 sm:py-8">{children}</main>
+        <main className="flex-1 px-4 py-6 sm:px-8 sm:py-8">
+          <div className="mx-auto w-full max-w-6xl">{children}</div>
+        </main>
       </div>
     </div>
   );

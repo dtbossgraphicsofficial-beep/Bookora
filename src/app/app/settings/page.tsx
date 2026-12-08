@@ -82,7 +82,7 @@ export default async function SettingsPage() {
           <form action={logoutAction}>
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-danger/40 hover:text-danger"
+              className="inline-flex h-10 items-center gap-2 rounded-xl border border-line-strong bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-danger/40 hover:text-danger"
             >
               <LogOut className="size-4" aria-hidden />
               Log out

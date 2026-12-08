@@ -12,7 +12,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-line bg-surface shadow-[0_1px_2px_rgba(20,33,29,0.03)]",
+        "rounded-2xl border border-line bg-surface shadow-card",
         className,
       )}
     >
@@ -35,14 +35,14 @@ export function CardHeader({
   return (
     <div
       className={cn(
-        "flex flex-wrap items-start justify-between gap-3 border-b border-line px-5 py-4 sm:px-6",
+        "flex flex-wrap items-start justify-between gap-3 border-b border-line px-5 py-4 sm:px-6 sm:py-5",
         className,
       )}
     >
-      <div className="space-y-0.5">
+      <div className="space-y-1">
         <h2 className="text-base font-semibold text-ink">{title}</h2>
         {description ? (
-          <p className="text-sm text-ink-soft">{description}</p>
+          <p className="text-sm leading-relaxed text-ink-soft">{description}</p>
         ) : null}
       </div>
       {action}
@@ -57,7 +57,7 @@ export function CardBody({
   className?: string;
   children: ReactNode;
 }) {
-  return <div className={cn("px-5 py-5 sm:px-6", className)}>{children}</div>;
+  return <div className={cn("p-5 sm:p-6", className)}>{children}</div>;
 }
 
 export function CardFooter({

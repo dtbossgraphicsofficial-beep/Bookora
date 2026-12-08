@@ -27,10 +27,10 @@ const rows = [
 /** Static dashboard mock used on the marketing site. Not connected to data. */
 export function DashboardPreview() {
   return (
-    <div className="overflow-hidden rounded-[1.5rem] border border-line bg-surface shadow-[0_24px_60px_-35px_rgba(20,33,29,0.35)]">
+    <div className="reveal overflow-hidden rounded-2xl border border-line bg-surface shadow-float">
       <div className="flex items-center justify-between border-b border-line px-5 py-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-brand text-[10px] font-semibold text-white">
+          <div className="flex size-8 items-center justify-center rounded-lg bg-brand text-[10px] font-semibold text-white shadow-sm">
             KC
           </div>
           <div>
@@ -49,9 +49,14 @@ export function DashboardPreview() {
           { label: "Today", value: "4", icon: Clock3 },
           { label: "Completed", value: "38", icon: Check },
         ].map((stat) => (
-          <div key={stat.label} className="rounded-xl bg-canvas px-3 py-3">
+          <div
+            key={stat.label}
+            className="rounded-xl border border-line bg-canvas/70 px-3 py-3"
+          >
             <stat.icon className="size-3.5 text-brand" aria-hidden />
-            <p className="mt-2 text-lg font-semibold leading-none">{stat.value}</p>
+            <p className="mt-2 text-lg font-semibold leading-none tracking-tight">
+              {stat.value}
+            </p>
             <p className="mt-1 text-[10px] text-ink-soft">{stat.label}</p>
           </div>
         ))}

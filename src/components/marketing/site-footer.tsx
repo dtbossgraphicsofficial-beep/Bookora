@@ -42,7 +42,7 @@ export function SiteFooter() {
           </p>
           <a
             href={`mailto:${contactEmail}`}
-            className="inline-block text-sm font-medium text-brand hover:underline"
+            className="inline-block text-sm font-medium text-brand transition-colors hover:text-brand-dark"
           >
             {contactEmail}
           </a>
@@ -58,7 +58,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-ink-soft transition-colors hover:text-ink"
+                    className="inline-block text-sm text-ink-soft transition-[color,transform] duration-200 hover:translate-x-0.5 hover:text-ink"
                   >
                     {link.label}
                   </Link>

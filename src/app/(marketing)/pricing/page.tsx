@@ -48,7 +48,7 @@ const faqs = [
 export default function PricingPage() {
   return (
     <>
-      <section className="border-b border-line bg-gradient-to-b from-brand-soft/60 to-canvas">
+      <section className="page-hero border-b border-line">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="max-w-3xl space-y-5">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
@@ -79,7 +79,7 @@ export default function PricingPage() {
 
       <section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-          <div className="rounded-[2rem] bg-brand-dark p-8 text-white sm:p-10">
+          <div className="rounded-3xl bg-brand-dark p-8 text-white shadow-float sm:p-10">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">
               Pilot programme
             </p>
@@ -110,7 +110,7 @@ export default function PricingPage() {
             </Link>
           </div>
 
-          <div className="space-y-6 rounded-[2rem] border border-line bg-surface p-8 sm:p-10">
+          <div className="space-y-6 rounded-3xl border border-line bg-surface p-8 shadow-card sm:p-10">
             <SectionHeading
               eyebrow="What you get"
               title="A complete booking journey"

@@ -19,7 +19,11 @@ export function CtaBand({
 }) {
   return (
     <section className="mx-auto w-full max-w-6xl px-5 pb-20 sm:px-8">
-      <div className="relative overflow-hidden rounded-[2rem] bg-brand-dark px-6 py-12 text-white sm:px-10 sm:py-14">
+      <div className="reveal relative overflow-hidden rounded-3xl bg-brand-dark px-6 py-12 text-white shadow-float sm:px-10 sm:py-14">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_120%_at_100%_0%,rgba(255,255,255,0.1),transparent_60%)]"
+        />
         <div
           aria-hidden
           className="pointer-events-none absolute -right-16 -top-20 size-72 rounded-full bg-white/5"
@@ -30,7 +34,7 @@ export function CtaBand({
         />
         <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
           <div className="max-w-xl space-y-3">
-            <h2 className="font-display text-3xl font-semibold leading-tight text-balance sm:text-4xl">
+            <h2 className="text-3xl font-semibold leading-tight tracking-[-0.025em] text-balance sm:text-4xl">
               {title}
             </h2>
             <p className="text-sm leading-relaxed text-white/70 sm:text-base">
@@ -41,9 +45,9 @@ export function CtaBand({
             <Link
               href={primaryHref}
               className={buttonStyles({
-                variant: "secondary",
                 size: "lg",
-                className: "border-transparent bg-white text-ink hover:bg-white/90",
+                className:
+                  "bg-white text-ink shadow-none hover:bg-white/90 hover:text-ink",
               })}
             >
               {primaryLabel}

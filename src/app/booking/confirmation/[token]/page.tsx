@@ -50,21 +50,30 @@ export default async function ConfirmationPage({
   const isCancelled = appointment.status === "cancelled";
 
   return (
-    <div className="min-h-svh bg-gradient-to-b from-brand-soft/50 to-canvas">
-      <header className="mx-auto flex w-full max-w-2xl items-center justify-between px-5 py-5">
+    <div className="relative min-h-svh overflow-x-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(65%_50%_at_50%_0%,#e9f3f0_0%,transparent_70%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-50 [background-image:linear-gradient(to_right,#e1e6e3_1px,transparent_1px),linear-gradient(to_bottom,#e1e6e3_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_60%_40%_at_50%_0%,black,transparent)]"
+      />
+
+      <header className="mx-auto flex w-full max-w-2xl items-center justify-between px-5 py-6">
         <Logo />
       </header>
 
       <main className="mx-auto w-full max-w-2xl space-y-5 px-5 pb-16">
-        <section className="rounded-3xl border border-line bg-surface p-6 shadow-[0_20px_50px_-40px_rgba(20,33,29,0.4)] sm:p-8">
+        <section className="animate-fade-up rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
           <div className="flex items-start gap-4">
             <span
               className={
                 isConfirmed
-                  ? "flex size-12 shrink-0 items-center justify-center rounded-2xl bg-success-soft text-success"
+                  ? "flex size-12 shrink-0 animate-scale-in items-center justify-center rounded-2xl bg-success-soft text-success"
                   : isCancelled
-                    ? "flex size-12 shrink-0 items-center justify-center rounded-2xl bg-danger-soft text-danger"
-                    : "flex size-12 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand"
+                    ? "flex size-12 shrink-0 animate-scale-in items-center justify-center rounded-2xl bg-danger-soft text-danger"
+                    : "flex size-12 shrink-0 animate-scale-in items-center justify-center rounded-2xl bg-brand-soft text-brand"
               }
             >
               {isCancelled ? (
@@ -74,7 +83,7 @@ export default async function ConfirmationPage({
               )}
             </span>
             <div className="space-y-1">
-              <h1 className="font-display text-2xl font-semibold tracking-tight">
+              <h1 className="text-2xl font-semibold tracking-[-0.025em]">
                 {isConfirmed
                   ? "Your appointment is confirmed"
                   : isCancelled
@@ -91,10 +100,10 @@ export default async function ConfirmationPage({
             </div>
           </div>
 
-          <div className="mt-6 space-y-4 rounded-2xl bg-canvas p-5">
+          <div className="mt-6 space-y-4 rounded-xl border border-line bg-canvas p-5">
             <div className="flex items-center justify-between gap-3">
               <p className="text-sm text-ink-soft">Reference</p>
-              <code className="rounded bg-surface px-2 py-1 text-xs font-medium">
+              <code className="rounded-md border border-line bg-surface px-2 py-1 text-xs font-medium">
                 {appointment.id.slice(0, 8).toUpperCase()}
               </code>
             </div>
@@ -171,7 +180,7 @@ export default async function ConfirmationPage({
             </div>
 
             {appointment.customer_note ? (
-              <div className="rounded-xl bg-surface px-3 py-2.5">
+              <div className="rounded-xl border border-line bg-surface px-3 py-2.5">
                 <p className="text-xs text-ink-soft">Your note</p>
                 <p className="mt-0.5 whitespace-pre-line text-sm">
                   {appointment.customer_note}
@@ -182,9 +191,7 @@ export default async function ConfirmationPage({
 
           {business ? (
             <div className="mt-5 space-y-2 border-t border-line pt-5">
-              <p className="font-display text-lg font-semibold">
-                {business.name}
-              </p>
+              <p className="text-lg font-semibold">{business.name}</p>
               <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-ink-soft">
                 {business.address ? (
                   <span className="inline-flex items-center gap-1.5">
@@ -195,7 +202,7 @@ export default async function ConfirmationPage({
                 {business.phone ? (
                   <a
                     href={`tel:${business.phone}`}
-                    className="inline-flex items-center gap-1.5 hover:text-ink"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
                   >
                     <Phone className="size-3.5" aria-hidden />
                     {business.phone}
@@ -210,7 +217,7 @@ export default async function ConfirmationPage({
           ) : null}
         </section>
 
-        <div className="flex flex-col gap-2 sm:flex-row">
+        <div className="animate-fade-up flex flex-col gap-2 anim-delay-1 sm:flex-row">
           {business ? (
             <Link
               href={`/book/${business.slug}`}

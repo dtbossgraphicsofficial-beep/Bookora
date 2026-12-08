@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BookingLinkCard } from "@/components/app/booking-link-card";
 import { PageHeader } from "@/components/app/page-header";
 import { PublishForm } from "@/components/app/publish-form";
+import { buttonStyles } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { requireBusiness } from "@/lib/auth";
 import { getRequestOrigin } from "@/lib/request-url";
@@ -44,7 +45,7 @@ export default async function BookingPageSettingsPage() {
             href={bookingUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-brand/40"
+            className={buttonStyles({ variant: "secondary", className: "gap-1.5" })}
           >
             <ExternalLink className="size-4" aria-hidden />
             Open page

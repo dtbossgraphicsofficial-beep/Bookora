@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <section className="border-b border-line bg-gradient-to-b from-brand-soft/60 to-canvas">
+      <section className="page-hero border-b border-line">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-20">
           <div className="max-w-3xl space-y-5">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
@@ -42,7 +42,7 @@ export default function ContactPage() {
             <div className="space-y-4">
               <a
                 href={`mailto:${contactEmail}`}
-                className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-brand/40"
+                className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5 shadow-card transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lift"
               >
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
                   <Mail className="size-5" aria-hidden />
@@ -53,7 +53,7 @@ export default function ContactPage() {
                 </div>
               </a>
 
-              <div className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5">
+              <div className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5 shadow-card">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
                   <MessageSquare className="size-5" aria-hidden />
                 </span>
@@ -66,7 +66,7 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5">
+              <div className="flex items-start gap-4 rounded-2xl border border-line bg-surface p-5 shadow-card">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
                   <Clock3 className="size-5" aria-hidden />
                 </span>
@@ -81,7 +81,7 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+          <div className="rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
             <h2 className="font-display text-2xl font-semibold tracking-tight">
               Send us a message
             </h2>

@@ -17,6 +17,7 @@ import { DashboardPreview } from "@/components/marketing/dashboard-preview";
 import { FaqList } from "@/components/marketing/faq-list";
 import { SectionHeading } from "@/components/marketing/section-heading";
 import { buttonStyles } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 export const metadata: Metadata = {
   title: "Bookora — appointment booking for small businesses",
@@ -106,37 +107,42 @@ const faqs = [
   },
 ];
 
+const sectionPad = "mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-24";
+
 export default function HomePage() {
   return (
     <>
       <section className="relative overflow-hidden">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-brand-soft/70 via-canvas to-canvas"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_50%_0%,#e9f3f0_0%,transparent_70%)]"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-32 top-10 -z-10 size-[28rem] rounded-full bg-accent/10 blur-3xl"
+          className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(to_right,#dfe5e2_1px,transparent_1px),linear-gradient(to_bottom,#dfe5e2_1px,transparent_1px)] [background-size:60px_60px] [mask-image:radial-gradient(ellipse_65%_55%_at_50%_0%,black,transparent)]"
         />
 
         <div className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-24">
           <div className="space-y-7">
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-xs font-medium text-ink-soft">
-              <span className="size-1.5 rounded-full bg-brand" aria-hidden />
+            <p className="inline-flex animate-fade-up items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1.5 text-xs font-medium text-ink-soft shadow-card backdrop-blur">
+              <span className="relative flex size-1.5" aria-hidden>
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-40" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-brand" />
+              </span>
               Online booking, minus the back-and-forth
             </p>
 
             <div className="space-y-5">
-              <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-[3.4rem]">
+              <h1 className="animate-fade-up text-4xl font-semibold leading-[1.04] tracking-[-0.035em] text-balance anim-delay-1 sm:text-5xl lg:text-[3.5rem]">
                 Your business deserves a simpler way to manage appointments.
               </h1>
-              <p className="max-w-xl text-base leading-relaxed text-ink-soft sm:text-lg">
+              <p className="max-w-xl animate-fade-up text-base leading-relaxed text-ink-soft anim-delay-2 sm:text-lg">
                 Create your online booking page, share it with customers, and
                 manage all your appointments in one simple place.
               </p>
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row">
+            <div className="flex animate-fade-up flex-col gap-3 anim-delay-3 sm:flex-row">
               <Link href="/signup" className={buttonStyles({ size: "lg" })}>
                 Create your booking page
                 <ArrowRight className="size-4" aria-hidden />
@@ -149,11 +155,13 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink-soft">
+            <ul className="flex animate-fade-up flex-wrap gap-x-5 gap-y-2 pt-1 text-sm text-ink-soft anim-delay-4">
               {["Guest bookings", "Mobile-first", "No customer accounts"].map(
                 (item) => (
                   <li key={item} className="inline-flex items-center gap-1.5">
-                    <Check className="size-4 text-brand" aria-hidden />
+                    <span className="flex size-4 items-center justify-center rounded-full bg-brand-soft text-brand">
+                      <Check className="size-2.5" aria-hidden />
+                    </span>
                     {item}
                   </li>
                 ),
@@ -161,43 +169,48 @@ export default function HomePage() {
             </ul>
           </div>
 
-          <div className="mx-auto w-full max-w-md lg:max-w-none">
+          <div className="mx-auto w-full max-w-md animate-fade-up anim-delay-2 lg:max-w-none">
             <BookingPreview />
           </div>
         </div>
       </section>
 
-      <section className="border-y border-line bg-surface/60">
-        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-3 px-5 py-6 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft">
+      <section className="border-y border-line bg-surface/70">
+        <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-3 px-5 py-6 sm:px-8">
+          <p className="mr-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink-soft">
             Built for
           </p>
           {industries.map((industry) => (
-            <span key={industry} className="text-sm font-medium text-ink">
+            <span
+              key={industry}
+              className="rounded-full border border-line bg-canvas px-3 py-1 text-xs font-medium text-ink-soft"
+            >
               {industry}
             </span>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
-        <SectionHeading
-          eyebrow="How it works"
-          title="Set up once. Take bookings from then on."
-          description="Three short steps between you and a shareable booking page."
-        />
+      <section className={sectionPad}>
+        <div className="reveal">
+          <SectionHeading
+            eyebrow="How it works"
+            title="Set up once. Take bookings from then on."
+            description="Three short steps between you and a shareable booking page."
+          />
+        </div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3">
           {steps.map((step, index) => (
-            <div
+            <Card
               key={step.title}
-              className="rounded-2xl border border-line bg-surface p-6"
+              className="reveal group p-6 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-lift"
             >
               <div className="flex items-center justify-between">
-                <span className="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-brand-soft text-brand transition-transform duration-300 group-hover:scale-105">
                   <step.icon className="size-5" aria-hidden />
                 </span>
-                <span className="font-display text-3xl font-semibold text-line-strong">
+                <span className="text-3xl font-semibold tracking-tight text-ink-soft/80">
                   0{index + 1}
                 </span>
               </div>
@@ -205,51 +218,56 @@ export default function HomePage() {
               <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
                 {step.body}
               </p>
-            </div>
+            </Card>
           ))}
         </div>
 
         <div className="mt-8 flex justify-center">
           <Link
             href="/how-it-works"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-colors hover:text-brand-dark"
           >
             Walk through the full journey
-            <ArrowRight className="size-4" aria-hidden />
+            <ArrowRight
+              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden
+            />
           </Link>
         </div>
       </section>
 
-      <section className="bg-surface/60">
-        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
-          <SectionHeading
-            eyebrow="Features"
-            title="Everything the booking journey needs — nothing it doesn't."
-            description="Bookora is deliberately focused. The first release does the core job well instead of adding tools you have to learn."
-          />
+      <section className="border-y border-line bg-surface/60">
+        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+          <div className="reveal">
+            <SectionHeading
+              eyebrow="Features"
+              title="Everything the booking journey needs — nothing it doesn't."
+              description="Bookora is deliberately focused. The first release does the core job well instead of adding tools you have to learn."
+            />
+          </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <div
+              <Card
                 key={feature.title}
-                className="rounded-2xl border border-line bg-surface p-6"
+                className="reveal group p-6 transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-lift"
               >
-                <span className="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <span className="flex size-11 items-center justify-center rounded-xl bg-brand-soft text-brand transition-transform duration-300 group-hover:scale-105">
                   <feature.icon className="size-5" aria-hidden />
                 </span>
                 <h3 className="mt-4 text-base font-semibold">{feature.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
                   {feature.body}
                 </p>
-              </div>
+              </Card>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
+      <section className={sectionPad}>
         <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr]">
-          <div className="space-y-6">
+          <div className="reveal space-y-6">
             <SectionHeading
               eyebrow="Your dashboard"
               title="Know what's coming. Keep the day moving."
@@ -270,10 +288,13 @@ export default function HomePage() {
             </ul>
             <Link
               href="/features"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-colors hover:text-brand-dark"
             >
               Explore all features
-              <ArrowRight className="size-4" aria-hidden />
+              <ArrowRight
+                className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden
+              />
             </Link>
           </div>
 
@@ -281,14 +302,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="bg-surface/60">
-        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8">
-          <div className="grid gap-8 rounded-[2rem] border border-line bg-surface p-8 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+      <section className="border-y border-line bg-surface/60">
+        <div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
+          <Card className="reveal grid gap-8 p-8 sm:p-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
             <div className="space-y-3">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand">
                 Pilot programme
               </p>
-              <h2 className="font-display text-3xl font-semibold leading-tight text-balance">
+              <h2 className="text-3xl font-semibold leading-tight tracking-[-0.025em] text-balance">
                 We&apos;re onboarding a small group of pilot businesses.
               </h2>
               <p className="text-sm leading-relaxed text-ink-soft">
@@ -309,7 +330,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <ul className="grid gap-2.5 rounded-2xl bg-canvas p-5 text-sm text-ink-soft">
+            <ul className="grid gap-2.5 rounded-2xl border border-line bg-canvas p-5 text-sm text-ink-soft">
               {[
                 "Public booking page with a unique link",
                 "Unlimited active services",
@@ -324,26 +345,31 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Card>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-4xl px-5 py-20 sm:px-8">
-        <SectionHeading
-          eyebrow="FAQ"
-          title="Practical questions, answered."
-          align="center"
-        />
-        <div className="mt-8">
+      <section className="mx-auto w-full max-w-4xl px-5 py-20 sm:px-8 sm:py-24">
+        <div className="reveal">
+          <SectionHeading
+            eyebrow="FAQ"
+            title="Practical questions, answered."
+            align="center"
+          />
+        </div>
+        <div className="reveal mt-8">
           <FaqList items={faqs} />
         </div>
         <div className="mt-6 text-center">
           <Link
             href="/faq"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-brand hover:underline"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand transition-colors hover:text-brand-dark"
           >
             Read all questions
-            <ArrowRight className="size-4" aria-hidden />
+            <ArrowRight
+              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+              aria-hidden
+            />
           </Link>
         </div>
       </section>
