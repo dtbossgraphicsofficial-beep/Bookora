@@ -54,7 +54,7 @@ export default function AuthLayout({
         </p>
       </aside>
 
-      <main className="flex min-h-svh flex-col px-5 py-6 sm:px-8">
+      <main id="main" tabIndex={-1} className="flex min-h-svh flex-col px-5 py-6 focus:outline-none sm:px-8">
         <div className="flex items-center justify-between lg:hidden">
           <Logo />
           <Link

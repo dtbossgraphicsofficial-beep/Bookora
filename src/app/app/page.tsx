@@ -161,7 +161,7 @@ export default async function DashboardPage() {
                 <Link
                   key={appointment.id}
                   href={`/app/appointments/${appointment.id}`}
-                  className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-canvas sm:px-6"
+                  className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-canvas focus-visible:bg-canvas sm:px-6"
                 >
                   <div className="w-20 shrink-0">
                     <p className="text-xs font-medium text-brand">
@@ -179,6 +179,9 @@ export default async function DashboardPage() {
                     <p className="truncate text-xs text-ink-soft">
                       {appointment.service_name_snapshot}
                     </p>
+                    <div className="mt-1.5 sm:hidden">
+                      <StatusBadge status={appointment.status} />
+                    </div>
                   </div>
 
                   <div className="hidden sm:block">
@@ -230,11 +233,13 @@ export default async function DashboardPage() {
                     <span className="flex items-center gap-2.5 text-sm">
                       {step.done ? (
                         <CheckCircle2
+                          role="img"
                           className="size-4 shrink-0 text-success"
                           aria-label="Complete"
                         />
                       ) : (
                         <Circle
+                          role="img"
                           className="size-4 shrink-0 text-line-strong"
                           aria-label="Not complete"
                         />

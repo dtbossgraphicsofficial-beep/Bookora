@@ -49,21 +49,37 @@ export default async function AppointmentsPage({
         description="Every booking made through your page, in your business timezone."
       />
 
-      <div className="flex flex-wrap gap-2">
-        {FILTERS.map((option) => (
-          <Link
-            key={option.value}
-            href={`/app/appointments?filter=${option.value}`}
-            className={cn(
-              "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-              filter === option.value
-                ? "border-brand bg-brand text-white"
-                : "border-line-strong bg-surface text-ink-soft hover:border-brand/40 hover:text-ink",
-            )}
-          >
-            {option.label}
-          </Link>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <nav
+          className="flex flex-wrap gap-2"
+          aria-label="Filter appointments"
+        >
+          {FILTERS.map((option) => {
+            const active = filter === option.value;
+            return (
+              <Link
+                key={option.value}
+                href={`/app/appointments?filter=${option.value}`}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "inline-flex min-h-11 items-center rounded-xl border px-4 text-sm font-medium transition-colors",
+                  active
+                    ? "border-brand bg-brand text-white shadow-sm"
+                    : "border-line-strong bg-surface text-ink-soft hover:border-brand/40 hover:text-ink",
+                )}
+              >
+                {option.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {appointments.length > 0 ? (
+          <p className="text-xs text-ink-soft">
+            {appointments.length}{" "}
+            {appointments.length === 1 ? "appointment" : "appointments"}
+          </p>
+        ) : null}
       </div>
 
       <Card>
@@ -99,9 +115,9 @@ export default async function AppointmentsPage({
               <li key={appointment.id}>
                 <Link
                   href={`/app/appointments/${appointment.id}`}
-                  className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-canvas sm:px-6"
+                  className="flex items-center gap-4 px-5 py-4 transition-colors hover:bg-canvas focus-visible:bg-canvas sm:px-6"
                 >
-                  <div className="w-24 shrink-0">
+                  <div className="w-20 shrink-0 sm:w-24">
                     <p className="text-xs font-medium text-brand">
                       {formatRelativeDay(appointment.start_time, business.timezone)}
                     </p>
@@ -122,6 +138,9 @@ export default async function AppointmentsPage({
                       {" · "}
                       {appointment.duration_minutes_snapshot} min
                     </p>
+                    <div className="mt-1.5 sm:hidden">
+                      <StatusBadge status={appointment.status} />
+                    </div>
                   </div>
 
                   <div className="hidden sm:block">

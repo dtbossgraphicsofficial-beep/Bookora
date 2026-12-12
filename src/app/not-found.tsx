@@ -5,7 +5,11 @@ import { buttonStyles } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-6 px-5 py-16 text-center">
+    <main
+      id="main"
+      tabIndex={-1}
+      className="flex min-h-svh flex-col items-center justify-center gap-6 px-5 py-16 text-center focus:outline-none"
+    >
       <Logo />
       <div className="space-y-2">
         <p className="font-display text-6xl font-semibold tracking-tight text-ink-soft/60">
@@ -21,6 +25,6 @@ export default function NotFound() {
       <Link href="/" className={buttonStyles()}>
         Go home
       </Link>
-    </div>
+    </main>
   );
 }

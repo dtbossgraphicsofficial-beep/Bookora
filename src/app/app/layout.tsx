@@ -99,7 +99,11 @@ export default async function AppLayout({
           </div>
         </div>
 
-        <main className="flex-1 px-4 py-6 sm:px-8 sm:py-8">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="flex-1 px-4 py-6 focus:outline-none sm:px-8 sm:py-8"
+        >
           <div className="mx-auto w-full max-w-6xl">{children}</div>
         </main>
       </div>

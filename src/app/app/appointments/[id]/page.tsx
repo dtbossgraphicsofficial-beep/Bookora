@@ -47,7 +47,7 @@ export default async function AppointmentDetailPage({
     <div className="mx-auto max-w-3xl space-y-6">
       <Link
         href="/app/appointments"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-ink"
+        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-ink"
       >
         <ArrowLeft className="size-4" aria-hidden />
         All appointments

@@ -145,6 +145,60 @@
     display: none;
   }
 
+  /* Skip link: hidden until focused, then pinned to the viewport corner. */
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 0.75rem;
+    background-color: var(--color-brand);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-lift);
+    transform: translateY(-200%);
+    transition: transform 0.15s ease-out;
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+    outline-offset: 2px;
+  }
+
+  /* Horizontal rails: snap items, soften the cut-off edge so overflow reads
+     as "scroll for more" rather than clipping. */
+  .rail-x {
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 1rem;
+    overscroll-behavior-x: contain;
+  }
+
+  .rail-x > * {
+    scroll-snap-align: start;
+  }
+
+  .edge-fade-x {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 0.75rem,
+      black calc(100% - 0.75rem),
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 0.75rem,
+      black calc(100% - 0.75rem),
+      transparent 100%
+    );
+  }
+
   .text-balance {
     text-wrap: balance;
   }

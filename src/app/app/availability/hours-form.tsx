@@ -53,7 +53,7 @@ export function HoursForm({ hours }: { hours: HourRow[] }) {
                     ),
                   )
                 }
-                className="size-4 accent-brand"
+                className="size-5 accent-brand"
               />
               <label
                 htmlFor={`day_${hour.day_of_week}_closed`}
@@ -89,7 +89,7 @@ export function HoursForm({ hours }: { hours: HourRow[] }) {
                 defaultValue={hour.opening_time.slice(0, 5)}
                 disabled={closed[index]}
                 aria-label={`${DAY_NAMES[hour.day_of_week]} opening time`}
-                className="h-10 rounded-xl border border-line-strong bg-surface px-3 text-sm text-ink disabled:cursor-not-allowed disabled:bg-canvas disabled:text-ink-soft"
+                className="h-11 rounded-xl border border-line-strong bg-surface px-3 text-sm text-ink disabled:cursor-not-allowed disabled:bg-canvas disabled:text-ink-soft"
               />
               <span className="text-sm text-ink-soft">to</span>
               <input
@@ -98,7 +98,7 @@ export function HoursForm({ hours }: { hours: HourRow[] }) {
                 defaultValue={hour.closing_time.slice(0, 5)}
                 disabled={closed[index]}
                 aria-label={`${DAY_NAMES[hour.day_of_week]} closing time`}
-                className="h-10 rounded-xl border border-line-strong bg-surface px-3 text-sm text-ink disabled:cursor-not-allowed disabled:bg-canvas disabled:text-ink-soft"
+                className="h-11 rounded-xl border border-line-strong bg-surface px-3 text-sm text-ink disabled:cursor-not-allowed disabled:bg-canvas disabled:text-ink-soft"
               />
             </div>
           </div>
@@ -107,7 +107,7 @@ export function HoursForm({ hours }: { hours: HourRow[] }) {
 
       <div className="flex items-center gap-3">
         <SubmitButton pendingLabel="Saving hours…">Save opening hours</SubmitButton>
-        <p className="text-xs text-ink-soft">
+        <p id="hours-timezone-hint" className="text-xs text-ink-soft">
           Times are in your business timezone.
         </p>
       </div>

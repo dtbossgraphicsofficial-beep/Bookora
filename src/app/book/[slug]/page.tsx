@@ -77,13 +77,17 @@ export default async function PublicBookingPage({
         <Logo />
         <Link
           href="/"
-          className="text-xs font-medium text-ink-soft transition-colors hover:text-ink"
+          className="inline-flex min-h-11 items-center text-xs font-medium text-ink-soft transition-colors hover:text-ink"
         >
           Powered by Bookora
         </Link>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl space-y-5 px-5 pb-16">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-3xl space-y-5 px-5 pb-16 focus:outline-none"
+      >
         <section className="animate-fade-up rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
             <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-brand text-xl font-semibold text-white shadow-sm">
@@ -115,7 +119,7 @@ export default async function PublicBookingPage({
                 {business.phone ? (
                   <a
                     href={`tel:${business.phone}`}
-                    className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+                    className="-my-2 inline-flex min-h-11 items-center gap-1.5 py-2 transition-colors hover:text-ink"
                   >
                     <Phone className="size-3.5" aria-hidden />
                     {business.phone}
@@ -124,7 +128,7 @@ export default async function PublicBookingPage({
                 {business.email ? (
                   <a
                     href={`mailto:${business.email}`}
-                    className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+                    className="-my-2 inline-flex min-h-11 items-center gap-1.5 py-2 transition-colors hover:text-ink"
                   >
                     <Mail className="size-3.5" aria-hidden />
                     {business.email}

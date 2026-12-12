@@ -25,9 +25,9 @@ const variants: Record<ButtonVariant, string> = {
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-9 px-3.5 text-sm",
-  md: "h-10 px-4 text-sm",
-  lg: "h-11 px-5 text-[15px]",
+  sm: "h-10 px-3.5 text-sm",
+  md: "h-11 px-4 text-sm",
+  lg: "h-12 px-5 text-[15px]",
 };
 
 export function buttonStyles({

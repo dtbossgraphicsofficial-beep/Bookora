@@ -54,7 +54,11 @@ export default function SetupPage() {
         </Link>
       </header>
 
-      <main className="mx-auto w-full max-w-3xl space-y-6 px-5 pb-16">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-3xl space-y-6 px-5 pb-16 focus:outline-none"
+      >
         <div className="space-y-2">
           <h1 className="font-display text-3xl font-semibold tracking-tight">
             Finish connecting Supabase

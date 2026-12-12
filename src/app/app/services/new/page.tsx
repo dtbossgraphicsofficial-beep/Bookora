@@ -16,7 +16,7 @@ export default async function NewServicePage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <Link
         href="/app/services"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-ink"
+        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-ink"
       >
         <ArrowLeft className="size-4" aria-hidden />
         Services

@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { logoutAction } from "@/app/actions/auth";
 import { PageHeader } from "@/components/app/page-header";
+import { buttonStyles } from "@/components/ui/button";
 import { Card, CardBody, CardHeader } from "@/components/ui/card";
 import { getBusinessForUser, requireUser } from "@/lib/auth";
 import { ProfileForm } from "./profile-form";
@@ -65,7 +66,7 @@ export default async function SettingsPage() {
             </div>
             <Link
               href="/app/booking-page"
-              className="text-sm font-medium text-brand hover:underline"
+              className={buttonStyles({ variant: "secondary", size: "sm" })}
             >
               Edit business details
             </Link>
@@ -82,7 +83,7 @@ export default async function SettingsPage() {
           <form action={logoutAction}>
             <button
               type="submit"
-              className="inline-flex h-10 items-center gap-2 rounded-xl border border-line-strong bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-danger/40 hover:text-danger"
+              className="inline-flex h-11 items-center gap-2 rounded-xl border border-line-strong bg-surface px-4 text-sm font-medium text-ink transition-colors hover:border-danger/40 hover:text-danger"
             >
               <LogOut className="size-4" aria-hidden />
               Log out

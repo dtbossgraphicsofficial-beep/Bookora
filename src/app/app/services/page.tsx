@@ -108,10 +108,11 @@ export default async function ServicesPage({
                     />
                     <button
                       type="submit"
+                      aria-label={`${service.is_active ? "Hide" : "Activate"} ${service.name}`}
                       className={buttonStyles({
                         variant: "ghost",
                         size: "sm",
-                        className: "gap-1.5",
+                        className: "h-11 gap-1.5",
                       })}
                     >
                       <Power className="size-4" aria-hidden />
@@ -120,7 +121,12 @@ export default async function ServicesPage({
                   </form>
                   <Link
                     href={`/app/services/${service.id}/edit`}
-                    className={buttonStyles({ variant: "secondary", size: "sm" })}
+                    aria-label={`Edit ${service.name}`}
+                    className={buttonStyles({
+                      variant: "secondary",
+                      size: "sm",
+                      className: "h-11",
+                    })}
                   >
                     <Pencil className="size-4" aria-hidden />
                     Edit

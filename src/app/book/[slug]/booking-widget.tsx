@@ -54,6 +54,7 @@ export function BookingWidget({
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [retrying, setRetrying] = useState(false);
 
   const selectedService = useMemo(
     () => services.find((service) => service.id === serviceId),
@@ -108,6 +109,7 @@ export function BookingWidget({
   async function refreshSlots() {
     if (!serviceId || !dateISO) return;
     const key = `${serviceId}:${dateISO}`;
+    setRetrying(true);
     try {
       const data = await fetchAvailability(slug, serviceId, dateISO);
       setAvailability({ key, data });
@@ -120,6 +122,8 @@ export function BookingWidget({
           message: "We could not load available times. Please try again.",
         },
       });
+    } finally {
+      setRetrying(false);
     }
   }
 
@@ -236,7 +240,11 @@ export function BookingWidget({
             directly.
           </p>
         ) : (
-          <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+          <div
+            className="rail-x no-scrollbar edge-fade-x -mx-4 flex gap-2 overflow-x-auto px-4 pb-1"
+            role="group"
+            aria-label="Choose a day"
+          >
             {bookingDates.map((date) => {
               const active = date.iso === dateISO;
               return (
@@ -245,8 +253,9 @@ export function BookingWidget({
                   type="button"
                   onClick={() => setDateISO(date.iso)}
                   aria-pressed={active}
+                  aria-label={`${date.weekday} ${date.day} ${date.month}`}
                   className={cn(
-                    "flex w-14 shrink-0 flex-col items-center rounded-xl border px-1 py-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200",
+                    "flex min-h-16 w-14 shrink-0 flex-col items-center justify-center rounded-xl border px-1 py-2.5 transition-[border-color,background-color,box-shadow,transform] duration-200",
                     active
                       ? "border-brand bg-brand text-white shadow-sm"
                       : "border-line bg-surface hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-card",
@@ -266,155 +275,189 @@ export function BookingWidget({
         )}
       </section>
 
-      <section className="animate-fade-up space-y-3 anim-delay-2">
-        <StepHeading
-          step={3}
-          title="Choose a time"
-          aside={
-            !slotsLoading && !slotsError && slots.length > 0
-              ? `${slots.length} available`
-              : undefined
-          }
-        />
-        {slotsLoading ? (
-          <div className="flex items-center gap-2 rounded-xl border border-line bg-canvas px-4 py-4 text-sm text-ink-soft">
-            <Loader2 className="size-4 animate-spin" aria-hidden />
-            Loading available times…
-          </div>
-        ) : slotsError ? (
-          <Alert tone="error">{slotsError}</Alert>
-        ) : dayClosed ? (
-          <p className="rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink-soft">
-            Closed on this day. Choose another day.
-          </p>
-        ) : slots.length === 0 ? (
-          <p className="rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink-soft">
-            No times available on this day. Try another day or service.
-          </p>
-        ) : (
-          <div
-            key={requestKey}
-            className="grid animate-fade-in grid-cols-3 gap-2 sm:grid-cols-4"
-          >
-            {slots.map((slot) => {
-              const active = activeSlot?.start === slot.start;
-              return (
-                <button
-                  key={slot.start}
-                  type="button"
-                  onClick={() => setSelectedSlot(slot)}
-                  aria-pressed={active}
-                  className={cn(
-                    "rounded-lg border px-2 py-2.5 text-xs font-medium transition-[border-color,background-color,box-shadow,transform] duration-200",
-                    active
-                      ? "border-brand bg-brand text-white shadow-sm"
-                      : "border-line bg-surface text-ink hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-card",
-                  )}
-                >
-                  {slot.label}
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </section>
-
-      <section className="animate-fade-up space-y-3 anim-delay-3">
-        <StepHeading step={4} title="Your details" />
-
-        {activeSlot && selectedDate && selectedService ? (
-          <div className="animate-fade-in flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-brand/15 bg-brand-soft/50 px-4 py-3 text-xs text-brand-dark">
-            <span className="inline-flex items-center gap-1.5">
-              <CalendarDays className="size-3.5" aria-hidden />
-              {selectedDate.weekday} {selectedDate.day} {selectedDate.month}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Clock3 className="size-3.5" aria-hidden />
-              {activeSlot.label} · {selectedService.name}
-            </span>
-          </div>
-        ) : (
-          <p className="text-xs text-ink-soft">Choose a time to continue.</p>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {submitError ? <Alert tone="error">{submitError}</Alert> : null}
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Full name" htmlFor="customer-name">
-              <Input
-                id="customer-name"
-                name="name"
-                autoComplete="name"
-                placeholder="Amina Nakato"
-                required
-                maxLength={80}
-              />
-            </Field>
-            <Field label="Phone number" htmlFor="customer-phone">
-              <Input
-                id="customer-phone"
-                name="phone"
-                type="tel"
-                autoComplete="tel"
-                placeholder="+256 700 000 000"
-                required
-                maxLength={25}
-              />
-            </Field>
-          </div>
-
-          <Field label="Email address" htmlFor="customer-email">
-            <Input
-              id="customer-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              placeholder="you@example.com"
-              required
+      {bookingDates.length > 0 ? (
+        <>
+          <section className="animate-fade-up space-y-3 anim-delay-2">
+            <StepHeading
+              step={3}
+              title="Choose a time"
+              aside={
+                !slotsLoading && !slotsError && slots.length > 0
+                  ? `${slots.length} available`
+                  : undefined
+              }
             />
-          </Field>
-
-          <Field
-            label="Note"
-            htmlFor="customer-note"
-            optional
-            hint="Anything the business should know before your appointment."
-          >
-            <Textarea
-              id="customer-note"
-              name="note"
-              placeholder="First visit, running a few minutes late…"
-              maxLength={500}
-            />
-          </Field>
-
-          <button
-            type="submit"
-            disabled={!activeSlot || submitting}
-            className={buttonStyles({
-              size: "lg",
-              className: "w-full",
-            })}
-          >
-            {submitting ? (
-              <>
+            <div aria-live="polite" aria-busy={slotsLoading || retrying}>
+            {slotsLoading ? (
+              <div className="flex items-center gap-2 rounded-xl border border-line bg-canvas px-4 py-4 text-sm text-ink-soft">
                 <Loader2 className="size-4 animate-spin" aria-hidden />
-                Booking…
-              </>
+                Loading available times…
+              </div>
+            ) : slotsError ? (
+              <Alert tone="error">
+                <p>{slotsError}</p>
+                <button
+                  type="button"
+                  onClick={() => void refreshSlots()}
+                  disabled={retrying}
+                  className="mt-2 inline-flex min-h-11 items-center gap-1.5 font-medium underline underline-offset-4 disabled:opacity-60"
+                >
+                  {retrying ? (
+                    <>
+                      <Loader2 className="size-3.5 animate-spin" aria-hidden />
+                      Checking again…
+                    </>
+                  ) : (
+                    "Try again"
+                  )}
+                </button>
+              </Alert>
+            ) : dayClosed ? (
+              <p className="rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink-soft">
+                Closed on this day. Choose another day.
+              </p>
+            ) : slots.length === 0 ? (
+              <p className="rounded-xl border border-line bg-canvas px-4 py-3 text-sm text-ink-soft">
+                No times available on this day. Try another day or service.
+              </p>
             ) : (
-              <>
-                Confirm booking
-                <ArrowRight className="size-4" aria-hidden />
-              </>
+              <div
+                key={requestKey}
+                className="grid animate-fade-in grid-cols-3 gap-2 sm:grid-cols-4"
+              >
+                {slots.map((slot) => {
+                  const active = activeSlot?.start === slot.start;
+                  return (
+                    <button
+                      key={slot.start}
+                      type="button"
+                      onClick={() => setSelectedSlot(slot)}
+                      aria-pressed={active}
+                      className={cn(
+                        "min-h-11 rounded-lg border px-2 py-2.5 text-xs font-medium transition-[border-color,background-color,box-shadow,transform] duration-200",
+                        active
+                          ? "border-brand bg-brand text-white shadow-sm"
+                          : "border-line bg-surface text-ink hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-card",
+                      )}
+                    >
+                      {slot.label}
+                    </button>
+                  );
+                })}
+              </div>
             )}
-          </button>
+            </div>
+          </section>
 
-          <p className="text-center text-xs leading-relaxed text-ink-soft">
-            No account needed. Your booking is confirmed immediately.
+          <section className="animate-fade-up space-y-3 anim-delay-3">
+            <StepHeading step={4} title="Your details" />
+
+            {activeSlot && selectedDate && selectedService ? (
+              <div className="animate-fade-in flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border border-brand/15 bg-brand-soft/50 px-4 py-3 text-xs text-brand-dark" aria-live="polite">
+                <span className="inline-flex items-center gap-1.5">
+                  <CalendarDays className="size-3.5" aria-hidden />
+                  {selectedDate.weekday} {selectedDate.day} {selectedDate.month}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock3 className="size-3.5" aria-hidden />
+                  {activeSlot.label} · {selectedService.name}
+                </span>
+              </div>
+            ) : (
+              <p id="booking-hint" className="text-xs text-ink-soft">
+                Choose a time to continue.
+              </p>
+            )}
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {submitError ? <Alert tone="error">{submitError}</Alert> : null}
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="Full name" htmlFor="customer-name">
+                  <Input
+                    id="customer-name"
+                    name="name"
+                    autoComplete="name"
+                    placeholder="Amina Nakato"
+                    required
+                    maxLength={80}
+                  />
+                </Field>
+                <Field label="Phone number" htmlFor="customer-phone">
+                  <Input
+                    id="customer-phone"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder="+256 700 000 000"
+                    required
+                    maxLength={25}
+                  />
+                </Field>
+              </div>
+
+              <Field label="Email address" htmlFor="customer-email">
+                <Input
+                  id="customer-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </Field>
+
+              <Field
+                label="Note"
+                htmlFor="customer-note"
+                optional
+                hint="Anything the business should know before your appointment."
+              >
+                <Textarea
+                  id="customer-note"
+                  name="note"
+                  placeholder="First visit, running a few minutes late…"
+                  maxLength={500}
+                />
+              </Field>
+
+              <button
+                type="submit"
+                disabled={!activeSlot || submitting}
+                aria-describedby={!activeSlot ? "booking-hint" : undefined}
+                className={buttonStyles({
+                  size: "lg",
+                  className: "w-full",
+                })}
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" aria-hidden />
+                    Booking…
+                  </>
+                ) : (
+                  <>
+                    Confirm booking
+                    <ArrowRight className="size-4" aria-hidden />
+                  </>
+                )}
+              </button>
+
+              <p className="text-center text-xs leading-relaxed text-ink-soft">
+                No account needed. Your booking is confirmed immediately.
+              </p>
+            </form>
+          </section>
+        </>
+      ) : (
+        <div className="rounded-2xl border border-line bg-canvas px-5 py-6 text-sm leading-relaxed text-ink-soft">
+          <p className="font-medium text-ink">Booking is temporarily unavailable</p>
+          <p className="mt-1">
+            There are no open days in the next 30 days. Contact the business
+            directly to arrange a time.
           </p>
-        </form>
-      </section>
+        </div>
+      )}
     </div>
   );
 }

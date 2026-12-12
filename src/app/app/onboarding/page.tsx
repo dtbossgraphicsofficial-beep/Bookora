@@ -121,8 +121,16 @@ export default async function OnboardingPage({
         </Alert>
       ) : null}
 
-      <div className="h-2 overflow-hidden rounded-full bg-line">
+      <div
+        className="h-2 overflow-hidden rounded-full bg-line"
+        role="progressbar"
+        aria-label="Setup progress"
+        aria-valuemin={0}
+        aria-valuemax={steps.length}
+        aria-valuenow={completedSteps}
+      >
         <div
+          aria-hidden
           className="h-full rounded-full bg-brand transition-all"
           style={{ width: `${(completedSteps / steps.length) * 100}%` }}
         />
@@ -142,11 +150,13 @@ export default async function OnboardingPage({
               <div className="flex items-start gap-3">
                 {step.done ? (
                   <CheckCircle2
+                    role="img"
                     className="mt-0.5 size-5 shrink-0 text-success"
                     aria-label="Complete"
                   />
                 ) : (
                   <Circle
+                    role="img"
                     className="mt-0.5 size-5 shrink-0 text-line-strong"
                     aria-label="Not complete"
                   />
@@ -158,7 +168,8 @@ export default async function OnboardingPage({
               </div>
               <Link
                 href={step.href}
-                className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-brand hover:underline sm:ml-4"
+                aria-label={`${step.cta}: ${step.title}`}
+                className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-medium text-brand hover:underline sm:ml-4"
               >
                 {step.cta}
                 <ArrowRight className="size-3.5" aria-hidden />

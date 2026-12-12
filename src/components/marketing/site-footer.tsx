@@ -42,7 +42,7 @@ export function SiteFooter() {
           </p>
           <a
             href={`mailto:${contactEmail}`}
-            className="inline-block text-sm font-medium text-brand transition-colors hover:text-brand-dark"
+            className="inline-flex min-h-9 items-center text-sm font-medium text-brand transition-colors hover:text-brand-dark"
           >
             {contactEmail}
           </a>
@@ -50,15 +50,15 @@ export function SiteFooter() {
 
         {columns.map((column) => (
           <div key={column.heading} className="space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
               {column.heading}
-            </p>
-            <ul className="space-y-2.5">
+            </h2>
+            <ul className="space-y-0.5">
               {column.links.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="inline-block text-sm text-ink-soft transition-[color,transform] duration-200 hover:translate-x-0.5 hover:text-ink"
+                    className="inline-flex min-h-9 items-center text-sm text-ink-soft transition-[color,transform] duration-200 hover:translate-x-0.5 hover:text-ink"
                   >
                     {link.label}
                   </Link>

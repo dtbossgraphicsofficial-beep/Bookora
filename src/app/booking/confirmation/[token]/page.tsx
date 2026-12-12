@@ -64,7 +64,11 @@ export default async function ConfirmationPage({
         <Logo />
       </header>
 
-      <main className="mx-auto w-full max-w-2xl space-y-5 px-5 pb-16">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-2xl space-y-5 px-5 pb-16 focus:outline-none"
+      >
         <section className="animate-fade-up rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
           <div className="flex items-start gap-4">
             <span
@@ -202,7 +206,7 @@ export default async function ConfirmationPage({
                 {business.phone ? (
                   <a
                     href={`tel:${business.phone}`}
-                    className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+                    className="-my-2 inline-flex min-h-11 items-center gap-1.5 py-2 transition-colors hover:text-ink"
                   >
                     <Phone className="size-3.5" aria-hidden />
                     {business.phone}
